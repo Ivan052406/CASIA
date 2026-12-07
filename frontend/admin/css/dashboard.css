@@ -1,0 +1,516 @@
+
+
+.dashboard-page {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(circle at 90% -10%, #f3e2cc 0, rgba(243, 226, 204, 0) 42%),
+        linear-gradient(180deg, #fbf6ef 0%, #f6eee4 100%);
+    color: #3d2314;
+    font-family: Arial, sans-serif;
+}
+
+/* ---------- Header ---------- */
+.dashboard-page .db-header {
+    margin-bottom: 22px;
+}
+
+.dashboard-page .eyebrow {
+    color: #80542e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.dashboard-page h1 {
+    margin: 4px 0 6px;
+    color: #3d2314;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.dashboard-page .db-header p {
+    color: #8a7767;
+    font-size: 14px;
+    margin: 0;
+}
+
+.dashboard-page .dashboard-date {
+    display: block;
+    margin-top: 6px;
+    color: #8a7767;
+    font-size: 13px;
+}
+
+.dashboard-page .dashboard-message {
+    border-radius: 12px;
+}
+
+/* ---------- Shared card ---------- */
+.dashboard-page .db-card,
+.dashboard-page .db-kpi,
+.dashboard-page .db-stat {
+    background: #fffdf9;
+    border: 1px solid #eadfd3;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(61, 35, 20, 0.04), 0 8px 22px rgba(61, 35, 20, 0.06);
+}
+
+/* ---------- KPI row (top 5 cards) ---------- */
+.dashboard-page .db-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.dashboard-page .db-kpi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-page .db-kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(61, 35, 20, 0.05), 0 12px 26px rgba(61, 35, 20, 0.1);
+}
+
+.dashboard-page .db-kpi-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #80542e, #3d2314);
+    color: #fff;
+    font-size: 19px;
+    box-shadow: 0 6px 14px rgba(61, 35, 20, 0.25);
+}
+
+.dashboard-page .db-kpi-body {
+    min-width: 0;
+}
+
+.dashboard-page .db-kpi span,
+.dashboard-page .db-stat > span {
+    display: block;
+    color: #8a7767;
+    font-size: 13px;
+}
+
+.dashboard-page .db-kpi h2 {
+    margin: 4px 0 0;
+    color: #3d2314;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Secondary stat row ---------- */
+.dashboard-page .db-stat-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.dashboard-page .db-stat {
+    padding: 20px;
+}
+
+.dashboard-page .db-stat h2 {
+    margin: 8px 0 4px;
+    color: #3d2314;
+    font-size: 22px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .db-stat p {
+    margin: 0;
+    color: #8a7767;
+    font-size: 12px;
+}
+
+/* ---------- Two-column grids ---------- */
+.dashboard-page .db-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.dashboard-page .db-grid > .db-card {
+    margin-bottom: 0;
+}
+
+.dashboard-page .db-card {
+    padding: 22px;
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.dashboard-page .db-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.dashboard-page .db-card-head h2 {
+    margin: 0;
+    color: #3d2314;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.dashboard-page .db-card-head p {
+    margin: 4px 0 0;
+    color: #8a7767;
+    font-size: 13px;
+}
+
+.dashboard-page .db-link {
+    color: #80542e;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dashboard-page .db-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Chart ---------- */
+.dashboard-page .db-chart-wrap {
+    position: relative;
+    height: 280px;
+}
+
+/* ---------- Lists (low stock, top selling) ---------- */
+.dashboard-page .db-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-page .db-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1e8dd;
+}
+
+.dashboard-page .db-list-item:last-child {
+    border-bottom: 0;
+}
+
+.dashboard-page .db-list-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #f6ede2;
+    color: #80542e;
+}
+
+.dashboard-page .db-list-icon.warn {
+    background: #fdf1dd;
+    color: #b7791f;
+}
+
+.dashboard-page .db-list-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-page .db-list-body strong {
+    display: block;
+    color: #3d2314;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .db-list-body span {
+    display: block;
+    margin-top: 2px;
+    color: #8a7767;
+    font-size: 12px;
+}
+
+.dashboard-page .db-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dashboard-page .db-badge.danger {
+    background: #fbe7e4;
+    color: #b03a2e;
+}
+
+.dashboard-page .db-count {
+    color: #80542e;
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-page .db-progress .db-list-body strong {
+    margin-bottom: 6px;
+}
+
+.dashboard-page .db-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: #f1e6d9;
+    overflow: hidden;
+}
+
+.dashboard-page .db-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #b08260, #80542e);
+}
+
+.dashboard-page .db-empty {
+    padding: 18px 0;
+    color: #8a7767;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---------- Stock summary ---------- */
+.dashboard-page .db-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.dashboard-page .db-overview-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #f1e8dd;
+    border-radius: 12px;
+    background: #fdfaf6;
+}
+
+.dashboard-page .db-overview-item span {
+    display: block;
+    color: #8a7767;
+    font-size: 12px;
+}
+
+.dashboard-page .db-overview-item h3 {
+    margin: 4px 0 0;
+    color: #3d2314;
+    font-size: 22px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-page .db-overview-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.dashboard-page .db-overview-icon.available { background: #e6f3ea; color: #2f7d4f; }
+.dashboard-page .db-overview-icon.warning { background: #fdf1dd; color: #b7791f; }
+.dashboard-page .db-overview-icon.danger { background: #fbe7e4; color: #b03a2e; }
+
+/* ---------- Tables ---------- */
+.dashboard-page .table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #efe6db;
+    border-radius: 10px;
+}
+
+.dashboard-page table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dashboard-page thead th {
+    padding: 12px 14px;
+    background: #f8f1e7;
+    color: #80542e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-align: left;
+    text-transform: uppercase;
+    border-bottom: 1px solid #efe6db;
+    white-space: nowrap;
+}
+
+.dashboard-page tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #f3ebe1;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-page tbody tr:nth-child(even) td {
+    background: #fdfaf6;
+}
+
+.dashboard-page tbody tr:hover td {
+    background: #f8f1e9;
+}
+
+.dashboard-page .table-empty,
+.dashboard-page .empty-row {
+    color: #8a7767;
+    text-align: center;
+}
+
+body.sidebar-collapsed .dashboard-page {
+    margin-left: 82px;
+    width: calc(100% - 82px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+    .dashboard-page .db-kpi-row,
+    .dashboard-page .db-stat-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .dashboard-page .db-grid,
+    .dashboard-page .db-overview {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .dashboard-page h1 {
+        font-size: 26px;
+    }
+
+    .dashboard-page .db-kpi-row,
+    .dashboard-page .db-stat-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+/* ---------- Mockup-style hero header ---------- */
+.dashboard-page .db-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 16px 22px;
+    border: 1px solid #efe2d2;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #f7e7d4 0%, #fbf3ea 55%, #f5e4cf 100%);
+    box-shadow: 0 1px 2px rgba(61, 35, 20, 0.04), 0 8px 22px rgba(61, 35, 20, 0.05);
+    overflow: hidden;
+}
+
+.dashboard-page .db-header .eyebrow {
+    color: #80542e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.dashboard-page .db-header h1 {
+    margin: 2px 0 2px;
+    color: #4a2a17;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.dashboard-page .db-header p {
+    max-width: 640px;
+    color: #6f5140;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.dashboard-page .db-header .dashboard-date {
+    margin-top: 2px;
+    color: #80542e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .dashboard-page .db-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .dashboard-page .db-header h1 {
+        font-size: 30px;
+    }
+}
+
+/* ---------- Header actions: date range dropdown + refresh ---------- */
+.dashboard-page .db-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.dashboard-page .db-range {
+    padding: 11px 16px;
+    border: 1px solid #d9c3a8;
+    border-radius: 999px;
+    background: #fff;
+    color: #5a3520;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(61, 35, 20, 0.08);
+}
+
+.dashboard-page .db-range:focus {
+    outline: 2px solid #c9a27c;
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    .dashboard-page .db-header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-page {
+        margin-left: 82px;
+        width: calc(100% - 82px);
+    }
+}

@@ -1,0 +1,343 @@
+/* ===== Branch Management page ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at 90% -10%, #f3e2cc 0, rgba(243, 226, 204, 0) 42%),
+        linear-gradient(180deg, #fbf6ef 0%, #f6eee4 100%);
+    color: #3d2314;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.branches-page {
+    padding: 28px;
+}
+
+.page-header {
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #9a734f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.page-header h1 {
+    margin: 7px 0;
+    color: #49301f;
+    font-size: 28px;
+}
+
+.subtitle {
+    margin: 0;
+    color: #8b8178;
+    font-size: 13px;
+}
+
+/* ---------- Messages ---------- */
+
+.branch-message {
+    display: none;
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.branch-message.success {
+    display: block;
+    color: #24633e;
+    background: #e5f5e9;
+}
+
+.branch-message.error {
+    display: block;
+    color: #9b3030;
+    background: #ffebeb;
+}
+
+/* ---------- Panels ---------- */
+
+.branch-panel {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #eee7df;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(61, 39, 22, 0.04);
+}
+
+.branch-panel h2 {
+    margin: 0 0 14px;
+    color: #49301f;
+    font-size: 18px;
+}
+
+.branch-panel form {
+    display: grid;
+    gap: 8px;
+}
+
+.branch-panel label {
+    margin-top: 6px;
+    color: #684629;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.branch-panel label span {
+    color: #9a8f84;
+    font-weight: 400;
+}
+
+.branch-panel input,
+.branch-panel textarea {
+    width: 100%;
+    padding: 11px 12px;
+    color: #3d2314;
+    font: inherit;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid #dfd2c4;
+    border-radius: 8px;
+    outline: none;
+}
+
+.branch-panel textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.branch-panel input:focus,
+.branch-panel textarea:focus {
+    border-color: #a8693a;
+    box-shadow: 0 0 0 3px rgba(168, 105, 58, 0.15);
+}
+
+.branch-panel ::placeholder {
+    color: #b3a69a;
+}
+
+.branch-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.branch-primary {
+    margin-top: 10px;
+    padding: 11px 18px;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    background: #6b3f26;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.branch-primary:hover {
+    background: #4f2d19;
+}
+
+.branch-primary:disabled,
+.branch-action:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.branch-note {
+    margin: 16px 0 0;
+    color: #80766c;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+/* ---------- Branch list ---------- */
+
+.branch-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.branch-list-heading h2 {
+    margin-bottom: 4px;
+}
+
+.branch-list-heading p {
+    margin: 0;
+    color: #8b8178;
+    font-size: 12px;
+}
+
+.branch-count {
+    padding: 5px 11px;
+    color: #754315;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #f5ede5;
+    border-radius: 20px;
+}
+
+.branch-table-wrap {
+    overflow-x: auto;
+}
+
+.branch-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.branch-table-wrap th {
+    padding: 10px 12px;
+    color: #9a734f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-align: left;
+    text-transform: uppercase;
+    border-bottom: 1px solid #eee7df;
+}
+
+.branch-table-wrap td {
+    padding: 13px 12px;
+    color: #4d3a2c;
+    vertical-align: middle;
+    border-bottom: 1px solid #f3ede6;
+}
+
+.branch-table-wrap tr:last-child td {
+    border-bottom: 0;
+}
+
+.branch-table-wrap small {
+    color: #9a8f84;
+    font-size: 12px;
+}
+
+.branch-status {
+    display: inline-block;
+    padding: 4px 10px;
+    color: #24633e;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+    background: #e5f5e9;
+    border-radius: 20px;
+}
+
+.branch-status.inactive {
+    color: #9b3030;
+    background: #ffebeb;
+}
+
+.branch-action {
+    padding: 7px 13px;
+    color: #754315;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    background: transparent;
+    border: 1px solid #d9c6b0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.branch-action:hover {
+    background: #f5ede5;
+}
+
+@media (max-width: 900px) {
+    .branch-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .branches-page {
+        padding: 16px;
+    }
+}
+
+
+/* ---------- Store profile (opening hours + description) ---------- */
+
+.profile-panel {
+    margin-bottom: 20px;
+}
+
+.profile-tag {
+    margin-left: 8px;
+    padding: 4px 9px;
+    color: #754315;
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: middle;
+    background: #f5ede5;
+    border-radius: 20px;
+}
+
+.profile-intro {
+    margin: -8px 0 14px;
+    color: #80766c;
+    font-size: 12px;
+}
+
+.profile-times {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    gap: 14px;
+}
+
+.profile-times > div {
+    display: grid;
+    gap: 6px;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.branch-clear {
+    margin-top: 6px;
+    padding: 11px 14px;
+    color: #754315;
+    font-weight: 700;
+    background: transparent;
+    border: 1px solid #d9c6b0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.branch-clear:hover {
+    background: #f5ede5;
+}
+
+@media (max-width: 520px) {
+    .profile-times {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-panel form {
+    gap: 8px;
+}
+
+.profile-times {
+    margin-bottom: 6px;
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CASIA | Main Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <link rel="stylesheet" href="../css/dashboard-theme.css">
+</head>
+
+<body>
+
+    <div id="nav-placeholder"></div>
+
+    <main class="dashboard-page">
+
+        <header class="dashboard-header db-header">
+            <div class="db-header-text">
+                <span id="businessName" class="eyebrow">CASIA MANAGEMENT</span>
+                <h1>Main Dashboard</h1>
+                <span id="dashboardDate" class="dashboard-date"></span>
+            </div>
+
+            <div class="db-header-actions">
+                <select id="rangeSelect" class="db-range" aria-label="Select date range">
+                    <option value="1">Today</option>
+                    <option value="7" selected>Last 7 Days</option>
+                    <option value="14">Last 14 Days</option>
+                    <option value="30">Last 30 Days</option>
+                </select>
+            </div>
+        </header>
+
+        <div id="dashboardMessage"
+             class="dashboard-message"
+             role="status"
+             aria-live="polite"></div>
+
+        <!-- Primary KPI cards -->
+        <section class="db-kpi-row">
+
+            <article class="db-kpi">
+                <div class="db-kpi-icon"><i class="fa-solid fa-peso-sign"></i></div>
+                <div class="db-kpi-body">
+                    <span id="salesLabel">Sales</span>
+                    <h2 id="todaySales">₱0.00</h2>
+                </div>
+            </article>
+
+            <article class="db-kpi">
+                <div class="db-kpi-icon"><i class="fa-solid fa-receipt"></i></div>
+                <div class="db-kpi-body">
+                    <span id="transactionsLabel">Transactions</span>
+                    <h2 id="totalTransactions">0</h2>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Secondary summary cards -->
+        <section class="db-stat-row">
+
+            <article class="db-stat">
+                <span>Total Items Sold</span>
+                <h2 id="totalItemsSold">0</h2>
+            </article>
+
+            <article class="db-stat">
+                <span>Peak Sales Period</span>
+                <h2 id="peakPeriod">No data</h2>
+                <p><span id="peakTransactions">0</span> transactions</p>
+            </article>
+
+        </section>
+
+        <!-- Sales overview + low stock alert -->
+        <section class="db-grid db-grid-main">
+
+            <article class="db-card">
+                <div class="db-card-head">
+                    <div>
+                        <h2>Sales Overview</h2>
+                        <p id="salesRangeText">Sales for the last 7 days across all branches</p>
+                    </div>
+                </div>
+                <div class="db-chart-wrap">
+                    <canvas id="salesChart" aria-label="Sales for the last 7 days"></canvas>
+                </div>
+            </article>
+
+            <article class="db-card">
+                <div class="db-card-head">
+                    <div>
+                        <h2>Low Stock Alert</h2>
+                        <p>Products at or below their minimum stock</p>
+                    </div>
+                    <a class="db-link" href="/admin/pages/inventory.html">View All</a>
+                </div>
+                <ul id="lowStockList" class="db-list">
+                    <li class="db-empty">Loading low stock items...</li>
+                </ul>
+            </article>
+
+        </section>
+
+        <!-- Recent transactions + top selling products -->
+        <section class="db-grid db-grid-main">
+
+            <article class="db-card">
+                <div class="db-card-head">
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Latest recorded sales transactions</p>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Branch</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Business</th>
+                                <th>Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <tr>
+                                <td colspan="6" class="table-empty">Loading transactions...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="db-card">
+                <div class="db-card-head">
+                    <div>
+                        <h2>Top Selling Products</h2>
+                        <p id="topRangeText">Most sold in the last 7 days</p>
+                    </div>
+                </div>
+                <ul id="topSellingList" class="db-list">
+                    <li class="db-empty">Loading top products...</li>
+                </ul>
+            </article>
+
+        </section>
+
+        <!-- Branch performance -->
+        <section class="db-card">
+            <div class="db-card-head">
+                <div>
+                    <h2>Branch Performance</h2>
+                    <p>Today's sales, transactions, and stock position by branch</p>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Branch</th><th>Today's Sales</th><th>Transactions</th><th>Items Sold</th><th>Stock Units</th><th>Low-Stock Records</th></tr></thead>
+                    <tbody id="branchPerformanceTable"><tr><td colspan="6" class="table-empty">Loading branch performance...</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Recent restocking -->
+        <section class="db-card">
+            <div class="db-card-head">
+                <div>
+                    <h2>Recent Restocking</h2>
+                    <p>Latest inventory restocking activities</p>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Restock ID</th>
+                            <th>Branch</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Supplier</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="restockingTable">
+                        <tr>
+                            <td colspan="6" class="table-empty">Loading restocking records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/admin-layout.js"></script>
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>
